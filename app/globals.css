@@ -1,0 +1,39 @@
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; min-height: 100svh; padding: 28px 16px; display: grid; place-items: center; font-family: 'Trebuchet MS', Arial, sans-serif; color: #332653; background: radial-gradient(circle at 15% 10%, #ffe4f4, transparent 50%), radial-gradient(circle at 90% 90%, #c8f5ed, transparent 55%), #f2edff; }
+main { width: min(100%, 640px); position: relative; z-index: 1; }
+header { text-align: center; margin-bottom: 24px; }
+.badge { display: inline-block; padding: 8px 14px; background: #fff; border-radius: 30px; color: #685098; font-size: .85rem; font-weight: bold; }
+h1 { margin: 14px 0 10px; font-size: clamp(1.9rem, 6vw, 2.8rem); line-height: 1.15; }
+header p { line-height: 1.6; margin: 0; }
+.card { background: #fff; border: 2px solid #fff; padding: clamp(22px, 5vw, 38px); border-radius: 28px; box-shadow: 0 16px 50px #63508018; }
+.progress { display: flex; gap: 9px; margin-bottom: 24px; }
+.step { flex: 1; height: 9px; border-radius: 20px; background: #ece7f5; }
+.step.done { background: #198577; }
+.step.current { background: #8051d0; }
+.eyebrow { color: #705190; font-size: .9rem; font-weight: bold; }
+h2 { font-size: clamp(1.35rem, 4vw, 1.75rem); line-height: 1.4; margin: 12px 0 24px; }
+.options { display: grid; gap: 12px; }
+button { font: inherit; cursor: pointer; }
+.option { display: flex; align-items: center; gap: 14px; padding: 14px 16px; text-align: left; background: #fcfaff; border: 2px solid #e5dcf2; border-radius: 15px; color: #332653; min-height: 62px; transition: transform .15s, border-color .15s; }
+.option:hover { border-color: #8051d0; transform: translateY(-2px); }
+.letter { display: grid; place-items: center; flex-shrink: 0; width: 32px; height: 32px; border-radius: 10px; background: #eee5fc; font-weight: bold; color: #66409f; }
+button:focus-visible { outline: 3px solid #45257c; outline-offset: 4px; }
+.hint { text-align: center; font-size: .9rem; color: #6c617d; margin: 20px 0 0; line-height: 1.5; }
+.result { text-align: center; animation: arrive .5s ease-out; }
+.result h2 { margin-bottom: 14px; }
+.result p { line-height: 1.6; }
+.mascot { font-size: 5rem; display: inline-block; animation: cuddle 1.8s ease-in-out infinite; }
+.primary { margin-top: 16px; border: none; padding: 16px 24px; border-radius: 16px; color: white; background: #7141bc; font-weight: bold; box-shadow: 0 5px 0 #4c287f; }
+.primary:hover { background: #5e329f; }
+.prize-title { color: #7526b5; font-size: clamp(2rem, 7vw, 3.2rem); animation: celebrate .8s ease-in-out infinite alternate; }
+.trophy { font-size: 6rem; display: inline-block; animation: bounce .8s ease-in-out infinite alternate; }
+.stars { font-size: 2rem; letter-spacing: 8px; animation: twinkle 1s ease-in-out infinite alternate; }
+#confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 2; }
+.confetti { position: absolute; top: -30px; width: 12px; height: 20px; animation: fall var(--duration) linear var(--delay) infinite; }
+@keyframes fall { to { transform: translate3d(var(--drift), 110vh, 0) rotate(720deg); } }
+@keyframes arrive { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes cuddle { 0%, 100% { transform: rotate(-7deg) scale(1); } 50% { transform: rotate(7deg) scale(1.08); } }
+@keyframes celebrate { from { transform: rotate(-2deg) scale(1); } to { transform: rotate(2deg) scale(1.04); } }
+@keyframes bounce { from { transform: translateY(0) rotate(-8deg); } to { transform: translateY(-16px) rotate(8deg); } }
+@keyframes twinkle { to { opacity: .55; transform: scale(1.1); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .confetti { top: 15%; } }
