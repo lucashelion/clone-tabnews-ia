@@ -1,6 +1,6 @@
 import './globals.css';
 
-export const metadata = { title: 'Desafio das 5 perguntas' };
+export const metadata = { title: 'TabNews · Em construção' };
 
 export default function RootLayout({ children }) {
   return (

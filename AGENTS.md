@@ -1,4 +1,4 @@
-# AGENTS.md
+resu# AGENTS.md
 
 Orientações para agentes de IA ao trabalhar neste repositório.
 
