@@ -1,6 +1,6 @@
-import './globals.css';
+import "./globals.css";
 
-export const metadata = { title: 'TabNews · Em construção' };
+export const metadata = { title: "TabNews · Em construção" };
 
 export default function RootLayout({ children }) {
   return (

@@ -1,26 +1,27 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import dynamic from 'next/dynamic';
+import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 
 // Carregado sob demanda: fica fora do bundle inicial e nem é baixado
 // quando o usuário prefere movimento reduzido.
-const ReactConfetti = dynamic(() => import('react-confetti'), { ssr: false });
+const ReactConfetti = dynamic(() => import("react-confetti"), { ssr: false });
 
 export default function Confetti() {
   const [size, setSize] = useState(null);
   const [done, setDone] = useState(false);
 
   useEffect(() => {
-    if (done || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (done || window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+      return;
 
     function updateSize() {
       setSize({ width: window.innerWidth, height: window.innerHeight });
     }
 
     updateSize();
-    window.addEventListener('resize', updateSize, { passive: true });
-    return () => window.removeEventListener('resize', updateSize);
+    window.addEventListener("resize", updateSize, { passive: true });
+    return () => window.removeEventListener("resize", updateSize);
   }, [done]);
 
   if (!size || done) return null;
@@ -32,7 +33,7 @@ export default function Confetti() {
       numberOfPieces={300}
       recycle={false}
       onConfettiComplete={() => setDone(true)}
-      style={{ position: 'fixed', inset: 0, pointerEvents: 'none', zIndex: 2 }}
+      style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 2 }}
     />
   );
 }
