@@ -32,9 +32,3 @@ describe("GET /api/v1/status", () => {
     expect(second.updated_at).not.toBe(first.updated_at);
   });
 });
-
-describe("GET /api/v1/status (erro proposital)", () => {
-  test("responde a requisição", async () => {
-    await fetch(`${baseUrl}/api/v1/status`);
-  });
-});
