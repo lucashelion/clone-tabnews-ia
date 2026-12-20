@@ -1,5 +1,7 @@
 import { spawn } from "node:child_process";
+import { readFileSync } from "node:fs";
 import path from "node:path";
+import { parseEnv } from "node:util";
 
 const PORT = 3100;
 const BASE_URL = `http://localhost:${PORT}`;
@@ -35,11 +37,17 @@ export default async function setup({ provide }) {
     );
   }
 
+  // O `next start` roda em modo produção e não lê o .env.development,
+  // então as variáveis do banco local são repassadas ao servidor.
+  const envFile = readFileSync(path.join(process.cwd(), ".env.development"));
+  const env = { ...process.env, ...parseEnv(envFile.toString()) };
+
   const nextBin = path.join(process.cwd(), "node_modules/next/dist/bin/next");
   const server = spawn(
     process.execPath,
     [nextBin, "start", "-p", String(PORT)],
     {
+      env,
       stdio: ["ignore", "ignore", "inherit"],
     },
   );
